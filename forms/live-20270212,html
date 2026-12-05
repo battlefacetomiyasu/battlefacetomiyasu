@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>バトルフェイス富安_LIVE予約フォーム</title>
+  <meta name="description" content="バトルフェイス富安のライブ予約フォーム">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <p class="page-kicker">LIVE RESERVATION</p>
+      <h1>KEITO TOMOSHIBI TOUR 2027</h1>
+      <p class="page-lead">必要事項を入力して、予約を送信してください。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="event-info" aria-labelledby="event-heading">
+      <h2 id="event-heading" class="sr-only">公演情報</h2>
+      <dl class="event-meta">
+        <div class="event-meta-row">
+          <dt>公演日</dt>
+          <dd>2076.02.12(金)</dd>
+        </div>
+        <div class="event-meta-row">
+          <dt>開催場所</dt>
+          <dd>愛知県 stiffslack</dd>
+        </div>
+        <div class="event-meta-row">
+          <dt>OPEN / START</dt>
+          <dd>17:30 / 18:00</dd>
+        </div>
+        <div class="event-meta-row">
+          <dt>出演</dt>
+          <dd>圭十 / Sillaugh / バトルフェイス富安 / oharai Ⅲ / THE SURV KID</dd>
+        </div>
+        <div class="event-meta-row">
+          <dt>チケット</dt>
+          <dd>￥2,900 U-22 ￥1,900 + 1D </dd>
+        </div>
+      </dl>
+      <!--フライヤー画像-->
+      <figure class="event-flyer">
+        <img src="../assets/images/20270212.jpg" alt="HeartLand pre.HOMEGAME vol.20 フライヤー">
+      </figure>
+    </section>
+    <!--
+      Google Formsへ送信する場合は、actionのFORM_IDと各name="entry.XXXXXXXX"を、
+      実際のフォームの送信先URL・エントリーIDへ置き換える。
+    -->
+    <form id="reservation-form" class="reservation-form" action="https://script.google.com/macros/s/AKfycbyg3DZTbB15Wgn3LzgsroQPNp1BYnyZCbD8CuPE9KRaO6XijBAjTRuG4fvkHWnnaJ5W/exec" method="post">
+
+    <!-- このライブ用の公演情報（送信時にGASへ渡す） -->
+    <input type="hidden" name="sheetName" value="2026-12-13_新栄ハートランド">
+    <input type="hidden" name="eventTitle" value="HeartLand pre.HOMEGAME vol.20">
+    <input type="hidden" name="eventDate" value="2026.12.13(日)">
+    <input type="hidden" name="eventVenue" value="愛知県 新栄ハートランド">
+    <input type="hidden" name="eventTime" value="OPEN 17:30 / START 18:00">
+      <section class="form-section" aria-labelledby="guest-information">
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="guest-name">お名前 <span class="required-mark">必須</span></label>
+            <input id="guest-name" name="name" type="text" autocomplete="name" placeholder="例：バトルフェイス富安" required>
+          </div>
+
+          <div class="form-field">
+            <label for="guest-email">メールアドレス <span class="required-mark">必須</span></label>
+            <input id="guest-email" name="email" type="email" autocomplete="email" placeholder="例：battlefacetomiyasu@mail.com" required>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="reservation-details">
+
+        <div class="form-stack">
+          <div class="form-grid form-grid--two-columns">
+            <div class="form-field">
+              <label for="ticket-count">予約枚数 <span class="required-mark">必須</span></label>
+              <select id="ticket-count" name="ticketCount" required>
+                <option value="" selected disabled>選択してください</option>
+                <option value="1">1枚</option>
+                <option value="2">2枚</option>
+                <option value="3">3枚</option>
+                <option value="4">4枚</option>
+                <option value="5">5枚</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="form-actions">
+        <button type="submit" id="submit-btn">予約を送信する</button>
+        <p id="form-message" class="submit-note" role="status" aria-live="polite"></p>
+        <p class="back-to-portal"><a class="back-link" href="../index.html">&larr; 予約フォーム一覧へ戻る</a></p>
+      </div>
+    </form>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>ご不明な点がある場合は、bftomiyasu@gmail.com へお問い合わせください。</p>
+    </div>
+  </footer>
+
+<script>
+  const form = document.getElementById("reservation-form");
+  const submitBtn = document.getElementById("submit-btn");
+  const messageEl = document.getElementById("form-message");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "送信中...";
+    messageEl.textContent = "";
+
+    const params = new URLSearchParams(new FormData(form));
+
+    try {
+      await fetch(form.action, {
+        method: "POST",
+        mode: "no-cors",
+        body: params,
+      });
+
+      form.reset();
+      window.location.href = "./thanks.html";
+    } catch (err) {
+      messageEl.textContent = "送信に失敗しました。時間をおいて再度お試しいただくか、メールでご連絡ください。";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "予約を送信する";
+    }
+  });
+</script>
+</body>
+</html>
